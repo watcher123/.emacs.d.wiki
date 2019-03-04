@@ -51,11 +51,11 @@ follows:
 | crc_32   | 9+n          | 2           | Whole Frame Checksum                        |
 
 Command type description:
-- **CMD (request)**: Actively send data request - need to return a corresponding ACK;
-- **ACK (response)**: Response to CMD data;
-- **MSG (message)**: Actively pushed message data - no need to return response data,
+> - **CMD (request)**: Actively send data request - need to return a corresponding ACK;
+> - **ACK (response)**: Response to CMD data;
+> - **MSG (message)**: Actively pushed message data - no need to return response data,
 
-e.g. broadcast data, pushed message when an error occurs;
+> e.g. broadcast data, pushed message when an error occurs;
 
 Initial value of the CRC check:
 
@@ -78,9 +78,9 @@ Data segment format in Protocol Frame:
 ### 2.2.2 CMD Set & CMD ID
 
 There are three kinds of CMD sets:
-- **General Command Set**: All of Livox Device support General Command Set including Livox LiDAR and Livox Hub.
-- **LiDAR Command Set**: Only Livox LiDAR supports LiDAR Command Set.
-- **Hub Command Set**: Only Livox Hub supports Hub Command Set.
+> - **General Command Set**: All of Livox Device support General Command Set including Livox LiDAR and Livox Hub.
+> - **LiDAR Command Set**: Only Livox LiDAR supports LiDAR Command Set.
+> - **Hub Command Set**: Only Livox Hub supports Hub Command Set.
 
 | CMD Set                  | CMD ID | Function                                            |
 |--------------------------|--------|-----------------------------------------------------|
