@@ -6,9 +6,10 @@
 | 2019/2/25                    | v1.0.1      | Update 3.2 Time Stamp description |
 | 2019/1/16                    | v1.0.0      | Initial release                   |
 
+
 # 1 Summary
 
-## Data Class
+## 1.1 Data Class
 
 There are two types of communication between the user and LiDAR unit(s), and the
 protocol formats of these two kinds of data are different. The specific functions 
@@ -20,7 +21,7 @@ information;
 At present, both protocols are encapsulated in the data segment of the UDP
 package, and the data format in protocol is stored in little-endian form.
 
-## Mode and State Description
+## 1.2 Mode and State Description
 
 The mode in which the user can switch LiDAR:
 
@@ -30,7 +31,8 @@ When the user sets LiDAR mode and the mode switching is completed, the LiDAR
 unit(s) will be in the corresponding state:
 
 ![State_transition](images/state_transition.png)
-# Control Command
+
+# 2 Control Command
 
 ## 2.1 Frame Format
 
@@ -52,6 +54,7 @@ Command type description:
 - **CMD (request)**: Actively send data request - need to return a corresponding ACK;
 - **ACK (response)**: Response to CMD data;
 - **MSG (message)**: Actively pushed message data - no need to return response data,
+
 e.g. broadcast data, pushed message when an error occurs;
 
 Initial value of the CRC check:
@@ -124,7 +127,8 @@ data.
 Flow Chart:
 
 ![connection_flow_chart](images/connection_flow_chart.png)
-# Point Cloud Data
+
+# 3 Point Cloud Data
 
 ## 3.1 Package Format
 
