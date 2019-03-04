@@ -116,6 +116,7 @@ sending heartbeat data to maintain the connection, and transmit commands and
 data.
 
 **NOTE**: *The Livox LiDAR/Hub will re-broadcast if heartbeat is timeout.*
+
 Flow Chart:
 
 ![connection_flow_chart](images/connection_flow_chart.png)
@@ -153,15 +154,17 @@ Each packet contains a timestamp indicating the time of the first point in the p
 | 3              | GPS            | UTC       | UTC, only supported by Hub        |
 | 4              | PPS            | uint64_t  | Unit: ns, only supported by LiDAR |
 
-- **Timestamp Type 0** 
+**Timestamp Type 0** 
 
 When there is no synchronization signal in the system, the time stamp indicates
 the time when device is powered on.
-- **Timestamp Type 1**
+
+**Timestamp Type 1**
 
 IEEE 1588v2.0 PTP network protocol synchronization 1588 network synchronization
 mode has the highest priority.
-- **Timestamp Type 3**
+
+**Timestamp Type 3**
 
 GPS synchronization source, using the RS485 level. The sequence diagram is as follows:
 ![sequence_diagram](images/sequence_diagram.png)
@@ -188,7 +191,7 @@ The timestamp in cloud point data package UTC time format:
 |--------|--------|--------|--------|----------------------------------|
 | Year   | Month  | Day    | Hour   | Offset within the Hour, Unit: us |
 
-- **Timestamp Type 4**
+**Timestamp Type 4**
 
 PPS synchronization source, using the RS485 level. The sequence diagram is as
 follows. Timestamp indicates the time from the last rising edge.
