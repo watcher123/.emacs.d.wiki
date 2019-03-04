@@ -24,7 +24,7 @@ package, and the data format in protocol is stored in little-endian form.
 
 The mode in which the user can switch LiDAR:
 
-![lidar_mode](images/lidar_mode.png)
+![lidar_state](images/lidar_state.png)
 
 When the user sets LiDAR mode and the mode switching is completed, the LiDAR
 unit(s) will be in the corresponding state:
