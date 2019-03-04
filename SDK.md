@@ -53,6 +53,7 @@ MSG (message): Actively pushed message data - no need to return response data,
 e.g. broadcast data, pushed message when an error occurs;
 
 Initial value of the CRC check:
+
 | crc16 initial value | crc32 initial value |
 |---------------------|---------------------|
 | 0x4c49              | 0x564f580a          |
@@ -135,7 +136,7 @@ Point cloud data format output by LiDAR:
 | timestamp_type | 8            | 1           | Timestamp Type, For details, see 3.2                  |
 | data_type      | 9            | 1           | Point Cloud Coordinate Format: <br>0: Cartesian Coordinate <br>1: Spherical Coordinate                                                                                            |
 | timestamp      | 10           | 8           | Nanosecond or UTC Format Timestamp, For details, see 3.2 |
-| data           | 18           | \--         | 100 Point cloud data samples                             |
+| data           | 18           | --         | 100 Point cloud data samples                             |
 
 ## 3.2 Time Stamp
 LiDAR system supports three synchronization modes: IEEE 1588v2.0 PTP network
@@ -161,7 +162,7 @@ mode has the highest priority.
 GPS synchronization source, using the RS485 level. The sequence diagram is as follows:
 ![sequence_diagram](/images/sequence_diagram.png)
 An example \$GPRMC message is shown below:
-\$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W\*6A
+$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A
 
 | 123519    | Fix taken at 12:35:19 UTC                |
 |-----------|------------------------------------------|
@@ -246,6 +247,7 @@ Hub Status Code consists of 32 bits, which has the following meanings:
 ### 0x00 Broadcast Message
 
 message
+
 | MSG  | Name             | Offset (byte) | Data Type   | Description           |                                      
 |------|------------------|---------------|-------------|-----------------------|
 | data | cmd_set          | 0             | uint8_t     | General Command: 0x00 |                                      
@@ -257,6 +259,7 @@ message
 ### 0x01 Handshake
 
 request
+
 | CMD  | Name      | Offset (byte) | Data Type  | Description                            |
 |------|-----------|---------------|------------|----------------------------------------|
 | data | cmd_set   | 0             | uint8_t    | General Command: 0x00                  |
@@ -266,6 +269,7 @@ request
 |      | cmd_port  | 8             | uint16_t   | Host Control Command UDP Destination Port  |
 
 response
+
 | ACK  | Name     | Offset (byte) | Data Type | Description                           |
 |------|----------|---------------|-----------|---------------------------------------|
 | data | cmd_set  | 0             | uint8_t   | General Command: 0x00                 |
@@ -275,12 +279,14 @@ response
 ### 0x02 Query Device Information
 
 request
+
 | CMD  | name    | Offset (byte) | Data Type | Description           |
 |------|---------|---------------|-----------|-----------------------|
 | data | cmd_set | 0             | uint8_t   | General Command: 0x00 |
 |      | cmd_id  | 1             | uint8_t   | Command ID: 0x02      |
 
 response
+
 | ACK  | Name     | Offset (byte) | Data Type  | Description               |
 |------|----------|---------------|------------|---------------------------|
 | data | cmd_set  | 0             | uint8_t    | General Command: 0x00     |
@@ -293,12 +299,14 @@ response
 The host needs to send request data at a frequency of 1 Hz to maintain normal
 connection with the device.
 request
+
 | CMD  | Name    | Offset (byte) | Data Type | Description           |
 |------|---------|---------------|-----------|-----------------------|
 | data | cmd_set | 0             | uint8_t   | General Command: 0x00 |
 |      | cmd_id  | 1             | uint8_t   | Command ID: 0x03      |
 
 response
+
 | ACK  | Name        | Offset (byte) | Data Type | Description      |
 |------|-------------|---------------|-----------|------------------|
 | data | cmd_set     | 0             | uint8_t   | General Command: 0x00    |
@@ -311,6 +319,7 @@ response
 ### 0x04 Start/Stop Sampling
 
 request
+
 | CMD  | Name        | Offset (byte) | Data Type | Description                              |
 |------|-------------|---------------|-----------|------------------------------------------|
 | data | cmd_set     | 0             | uint8_t   | General Command: 0x00                    |
@@ -318,6 +327,7 @@ request
 |      | sample_ctrl | 2             | uint8_t   | 0x00: Start Sampling <br>0x01: Stop Sampling |
 
 response
+
 | ACK  | Name     | Offset (byte) | Data Type | Description                           |
 |------|----------|---------------|-----------|---------------------------------------|
 | data | cmd_set  | 0             | uint8_t   | General Command: 0x00                 |
@@ -327,6 +337,7 @@ response
 ### 0x05 Change Coordinate System
 
 request
+
 | CMD  | Name            | Offset (byte) | Data Type | Description                                           |
 |------|-----------------|---------------|-----------|-------------------------------------------------------|
 | data | cmd_set         | 0             | uint8_t   | General Command: 0x00                                 |
@@ -344,6 +355,7 @@ response
 ### 0x06 Disconnect
 
 request
+
 | CMD  | Name    | Offset (byte) | Data Type | Description           |
 |------|---------|---------------|-----------|-----------------------|
 | data | cmd_set | 0             | uint8_t   | General Command: 0x00 |
@@ -372,6 +384,7 @@ abnormal information.
 ### 0x08 Configure Static/Dynamic IP
 
 request
+
 | CMD  | Name    | Offset (byte) | Data Type  | Description             |
 |------|---------|---------------|------------|-------------------------|
 | data | cmd_set | 0             | uint8_t    | General Command: 0x00   |
@@ -380,6 +393,7 @@ request
 |      | ip_addr | 3             | uint8_t[4] | IPV4 Address<br> IP address is valid when ‘ip_mode’ is 0x01<br> (Static IP)<br> ip_addr[0]: 192<br> ip_addr[1]: 168<br> ip_addr[2]: 1<br> ip_addr[3]: Range is as follows<br> Last bit of broadcast code:<br> 1: 11~80<br> 2: 81~150<br> 3: 151~220 |
 
 response
+
 | ACK  | Name     | Offset (byte) | Data Type | Description                           |
 |------|----------|---------------|-----------|---------------------------------------|
 | data | cmd_set  | 0             | uint8_t   | General Command: 0x00                 |
@@ -388,12 +402,14 @@ response
 
 ### 0x09 Get Device IP Information
 request
+
 | CMD  | Name    | Offset (byte) | Data Type | Description           |
 |------|---------|---------------|-----------|-----------------------|
 | data | cmd_set | 0             | uint8_t   | General Command: 0x00 |
 |      | cmd_id  | 1             | uint8_t   | Command ID: 0x09      |
 
 response
+
 | ACK  | Name     | Offset (byte) | Data Type  | Description         |
 |------|----------|---------------|------------|---------------------|
 | data | cmd_set  | 0             | uint8_t    | General Command: 0x00  |
@@ -422,6 +438,7 @@ response
 
 ### 0x01 Write LiDAR Extrinsic Parameters
 request
+
 | CMD  | Name    | Offset (byte) | Data Type | Description               |
 |------|---------|---------------|-----------|---------------------------|
 | data | cmd_set | 0             | uint8_t   | LiDAR Command: 0x01       |
@@ -434,6 +451,7 @@ request
 |      | z       | 22            | int32_t   | Z Translation, Unit: mm   |
 
 response
+
 | ACK  | Name     | Offset (byte) | Data Type | Description                           |
 |------|----------|---------------|-----------|---------------------------------------|
 | data | cmd_set  | 0             | uint8_t   | LiDAR Command: 0x01                   |
@@ -442,12 +460,14 @@ response
 
 ### 0x02 Read LiDAR Extrinsic Parameters 
 request
+
 | CMD  | Name    | Offset (byte) | Data Type | Description         |
 |------|---------|---------------|-----------|---------------------|
 | data | cmd_set | 0             | uint8_t   | LiDAR Command: 0x01 |
 |      | cmd_id  | 1             | uint8_t   | Command ID: 0x02    |
 
 response
+
 | ACK   | Name     | Offset (byte) | Data Type | Description                           |
 |-------|----------|---------------|-----------|---------------------------------------|
 | data  | cmd_set  | 0             | uint8_t   |  LiDAR Command: 0x01                  |
@@ -462,6 +482,7 @@ response
 
 ### 0x03 Turn On/Off Rain/Fog Suppression
 request
+
 | CMD  | Name    | Offset (byte) | Data Type | Description                                                    |
 |------|---------|---------------|-----------|----------------------------------------------------------------|
 | data | cmd_set | 0             | uint8_t   | LiDAR Command: 0x01                                            |
@@ -469,6 +490,7 @@ request
 |      | state   | 2             | uint8_t   | Turn On/Off Rain/Fog Suppression:<br> 0x00: Turn Off <br>0x01: Turn On |
 
 response
+
 | ACK   | Name     | Offset (byte) | Data Type | Description                           |
 |-------|----------|---------------|-----------|---------------------------------------|
 | data  | cmd_set  | 0             | uint8_t   | LiDAR Command: 0x01                   |
@@ -478,12 +500,14 @@ response
 ## 4.3 Hub CMD SET
 ### 0x00 Query Connected LiDAR Device
 request
+
 | CMD   | Name    | Offset (byte) | Data Type | Description       |
 |-------|---------|---------------|-----------|-------------------|
 | data  | cmd_set | 0             | uint8_t   | Hub Command: 0x02 |
 |       | cmd_id  | 1             | uint8_t   | Command ID: 0x00  |
 
 response
+
 | ACK  | Name      | Offset (byte) | Data Type | Description                                         |
 |------|-----------|---------------|-----------|-----------------------------------------------------|
 | data | cmd_set   | 0             | uint8_t   | Hub Command: 0x02                                   |
@@ -493,6 +517,7 @@ response
 |      | info_list | 4             | --        | Device Information List of Connected LiDAR          |
 
 In ‘info_list’, each LiDAR device information has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description                                         |
 |----------------|---------------|-------------|-----------------------------------------------------|
 | broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code                                |
@@ -513,12 +538,14 @@ request
 |      | config_list | 3             | \--       | LiDAR Mode Configuration List         |
 
 In ‘config_list’, each LiDAR mode configuration has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description                        |
 |----------------|---------------|-------------|------------------------------------|
 | broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code               |
 | LiDAR_mode     | 16            | uint8_t     | LiDAR Mode: <br>User can configure as follows:<br> 0x01: Normal Mode <br>0x02: Power-Saving Mode <br>0x03: Standby Mode |
 
 response
+
 | ACK  | Name        | Offset (byte) | Data Type | Description                                           |
 |------|-------------|---------------|-----------|-------------------------------------------------------|
 | data | cmd_set     | 0             | uint8_t   | Hub Command: 0x02                                     |
@@ -528,6 +555,7 @@ response
 |      | return_list | 4             | --       | Return Information List                               |
 
 In ‘return_list’, each return information has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description                                 |
 |----------------|---------------|-------------|---------------------------------------------|
 | ret_code       | 0             | uint8_t     | LiDAR Return Code: <br>0x00: Success <br>0x01: Fail |
@@ -535,6 +563,7 @@ In ‘return_list’, each return information has the following format:
 
 ### 0x02 Turn On/Off Designated Slot Power
 request
+
 | CMD  | Name       | Offset (byte) | Data Type | Description                                               |
 |------|------------|---------------|-----------|-----------------------------------------------------------|
 | data | cmd_set    | 0             | uint8_t   | Hub Command: 0x02                                         |
@@ -543,6 +572,7 @@ request
 |      | power_ctrl | 3             | uint8_t   | Power Control (Default 0x00) <br>0x00: Turn Off <br>0x01: Turn On |
 
 response
+
 | ACK  | Name     | Offset (byte) | Data Type | Description                           |
 |------|----------|---------------|-----------|---------------------------------------|
 | data | cmd_set  | 0             | uint8_t   | Hub Command: 0x02                     |
@@ -551,6 +581,7 @@ response
 
 ### 0x03 Write LiDAR Extrinsic Parameters 
 request
+
 | CMD  | Name       | Offset (byte) | Data Type | Description                             |
 |------|------------|---------------|-----------|-----------------------------------------|
 | data | cmd_set    | 0             | uint8_t   | Hub Command: 0x02                       |
@@ -559,6 +590,7 @@ request
 |      | param_list | 3             | --        | LiDAR Parameter Configuration List      |
 
 In ‘param_list’, each LiDAR parameter configuration has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description               |
 |----------------|---------------|-------------|---------------------------|
 | broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code      |
@@ -570,6 +602,7 @@ In ‘param_list’, each LiDAR parameter configuration has the following format
 | z              | 36            | int32_t     | Z Translation, Unit: mm   |
 
 response
+
 | ACK  | Name        | Offset (byte) | Data Type | Description                             |
 |------|-------------|---------------|-----------|-----------------------------------------|
 | data | cmd_set     | 0             | uint8_t   | Hub Command: 0x02                       |
@@ -579,6 +612,7 @@ response
 |      | return_list | 4             | --        | Return Information List                 |
 
 In ‘return_list’, each return information has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description                                 |
 |----------------|---------------|-------------|---------------------------------------------|
 | ret_code       | 0             | uint8_t     | LiDAR Return Code:<br> 0x00: Success <br>0x01: Fail |
@@ -586,6 +620,7 @@ In ‘return_list’, each return information has the following format:
 
 ### 0x04 Read LiDAR Extrinsic Parameters 
 request
+
 | CMD  | Name      | Offset (byte) | Data Type | Description                            |
 |------|-----------|---------------|-----------|----------------------------------------|
 | data | cmd_set   | 0             | uint8_t   | Hub Command: 0x02                      |
@@ -594,11 +629,13 @@ request
 |      | code_list | 3             | --        | LiDAR Broadcast Code Information List  |
 
 In ‘code_list’, each LiDAR broadcast code information has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description          |
 |----------------|---------------|-------------|----------------------|
 | broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code |
 
 response
+
 | ACK  | Name       | Offset (byte) | Type    | Description                            |
 |------|------------|---------------|---------|----------------------------------------|
 | data | cmd_set    | 0             | uint8_t | Hub Command: 0x02                      |
@@ -608,6 +645,7 @@ response
 |      | param_list | 4             |  --     | LiDAR Parameter List                   |
 
 In ‘param_list’, each LiDAR parameter information has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description                                 |
 |----------------|---------------|-------------|---------------------------------------------|
 | ret_code       | 0             | uint8_t     | LiDAR Return Code: <br>0x00: Success <br>0x01: Fail |
@@ -621,12 +659,14 @@ In ‘param_list’, each LiDAR parameter information has the following format:
 
 ### 0x05 Query LiDAR Device Status
 request
+
 | CMD  | Name    | Offset (byte) | Data Type | Description       |
 |------|---------|---------------|-----------|-------------------|
 | data | cmd_set | 0             | uint8_t   | Hub Command: 0x02 |
 |      | cmd_id  | 1             | uint8_t   | Command ID: 0x05  |
 
 response
+
 | ACK  | Name      | Offset (byte) | Data Type | Description                                         |
 |------|-----------|---------------|-----------|-----------------------------------------------------|
 | data | cmd_set   | 0             | uint8_t   | Hub Command: 0x02                                   |
@@ -636,6 +676,7 @@ response
 |      | info_list | 4             | --        | LiDAR Status List                                   |
 
 In ‘info_list’, each LiDAR status information has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description                                         |
 |----------------|---------------|-------------|-----------------------------------------------------|
 | broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code                                |
@@ -645,6 +686,7 @@ In ‘info_list’, each LiDAR status information has the following format:
 
 ### 0x06 Turn On/Off Hub Extrinsic Parameters Calculation
 request
+
 | CMD  | Name    | Offset (byte) | Data Type | Description                                               |
 |------|---------|---------------|-----------|-----------------------------------------------------------|
 | data | cmd_set | 0             | uint8_t   | Hub Command: 0x02                                         |
@@ -655,6 +697,7 @@ request
 conversion. The coordinate is first rotated and then shifted. The rotation is
 described by Euler angles with the sequence of rotation axes being x-y-z.*
 response
+
 | ACK   | Name     | Offset (byte) | Data Type | Description                           |
 |-------|----------|---------------|-----------|---------------------------------------|
 | data  | cmd_set  | 0             | uint8_t   | Hub Command: 0x02                     |
@@ -663,6 +706,7 @@ response
 
 ### 0x07 Turn On/Off LiDAR Rain/Fog Suppression
 request
+
 | CMD  | Name        | Offset (byte) | Data Type | Description                                 |
 |------|-------------|---------------|-----------|---------------------------------------------|
 | data | cmd_set     | 0             | uint8_t   | Hub Command: 0x02                           |
@@ -672,12 +716,14 @@ request
 
 In ‘config_list’, each LiDAR feature configuration information has the following
 format:
+
 | Field          | Offset (byte) | Data Type   | Description            |
 |----------------|---------------|-------------|------------------------|
 | broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code   |
 | cmd_data       | 1             | uint8_t     | 0: Turn Off <br>1: Turn On |
 
 response
+
 | ACK  | Name        | Offset (byte) | Data Type | Description                           |
 |------|-------------|---------------|-----------|---------------------------------------|
 | data | cmd_set     | 0             | uint8_t   | Hub Command: 0x02                     |
@@ -687,6 +733,7 @@ response
 |      | return_list | 4             | --        | Return Information List               |
 
 In ‘return_list’, each return information has the following format:
+
 | Field          | Offset (byte) | Data Type   | Description                                 |
 |----------------|---------------|-------------|---------------------------------------------|
 | ret_code       | 0             | uint8_t     | LiDAR Return Code: <br>0x00: Success <br>0x01: Fail |
