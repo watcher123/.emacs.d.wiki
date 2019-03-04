@@ -1,6 +1,6 @@
 :house: [[Home]]
 
-:wrench: [[Test]]
+:[[Test]]
 
 :arrows_counterclockwise: [[Loading process guide]]
 
