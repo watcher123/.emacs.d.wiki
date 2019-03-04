@@ -24,10 +24,10 @@ package, and the data format in protocol is stored in little-endian form.
 ## Mode and State Description
 
 The mode in which the user can switch LiDAR:
-![LiDAR_mode](/images/lidar_mode.png)
+![LiDAR_mode](images/lidar_mode.png)
 When the user sets LiDAR mode and the mode switching is completed, the LiDAR
 unit(s) will be in the corresponding state:
-![State_transition](/images/State_transition.png)
+![State_transition](images/State_transition.png)
 # Control Command
 
 ## 2.1 Frame Format
@@ -119,7 +119,7 @@ data.
 **NOTE**: *The Livox LiDAR/Hub will re-broadcast if heartbeat is timeout.*
 Flow Chart:
 
-![connection_flow_chart](/images/connection_flow_chart.png)
+![connection_flow_chart](images/connection_flow_chart.png)
 # Point Cloud Data
 
 ## 3.1 Package Format
@@ -160,7 +160,7 @@ IEEE 1588v2.0 PTP network protocol synchronization 1588 network synchronization
 mode has the highest priority.
 **Timestamp Type 3**
 GPS synchronization source, using the RS485 level. The sequence diagram is as follows:
-![sequence_diagram](/images/sequence_diagram.png)
+![sequence_diagram](images/sequence_diagram.png)
 An example \$GPRMC message is shown below:
 $GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A
 
@@ -180,14 +180,14 @@ $GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A
 
 The timestamp in cloud point data package UTC time format:
 
-| Byte 0 | Byte 1 | Byte 2 | Byte 3 | Byte 4 \~ 7                      |
+| Byte 0 | Byte 1 | Byte 2 | Byte 3 | Byte 4 ~ 7                      |
 |--------|--------|--------|--------|----------------------------------|
 | Year   | Month  | Day    | Hour   | Offset within the Hour, Unit: us |
 
 **Timestamp Type 4**
 PPS synchronization source, using the RS485 level. The sequence diagram is as
 follows. Timestamp indicates the time from the last rising edge.
-![RS485_sequence_digram](/images/RS485_sequence_digram.png)
+![RS485_sequence_digram](images/RS485_sequence_digram.png)
 
 ## 3.3 Point Cloud
 There are 100 point cloud samples in each point data package. The sample data
