@@ -129,8 +129,8 @@ Point cloud data format output by LiDAR:
 | Field          | Index (byte) | Size (byte) | Description                                           |
 |----------------|--------------|-------------|-------------------------------------------------------|
 | version        | 0            | 1           | Packet Protocol Version, 5 for the Current Version    |
-| slot_id        | 1            | 1           | ID of the Slot Connecting LiDAR Device:<br> If LiDAR connects directly to computer without Hub, default 1;<br> If LiDAR connects to computer through Hub,<br> then the ‘slot_id’ is the corresponding slot number of the hub (range: 1 \~ 9); |
-| LiDAR_id       | 2            | 1           | LiDAR ID:<br> 1: Mid-100 Left / Mid-40 / Tele-15 / Horizon<br> 2: Mid-100 Middle<br> 3: Mid-100 Right<br>![connection_flow_chart](/images/Livox-Mid100.png)            |
+| slot_id        | 1            | 1           | ID of the Slot Connecting LiDAR Device:<br> If LiDAR connects directly to computer without Hub, default 1;<br> If LiDAR connects to computer through Hub,<br> then the ‘slot_id’ is the corresponding slot number of the hub (range: 1 ~ 9); |
+| LiDAR_id       | 2            | 1           | LiDAR ID:<br> 1: Mid-100 Left / Mid-40 / Tele-15 / Horizon<br> 2: Mid-100 Middle<br> 3: Mid-100 Right<br>![connection_flow_chart](images/Livox-Mid100.png)            |
 | reserved       | 3            | 1           |                                                       |
 | status_code    | 4            | 4           | LiDAR Status Indicator Information, For details, see 3.4 |
 | timestamp_type | 8            | 1           | Timestamp Type, For details, see 3.2                  |
